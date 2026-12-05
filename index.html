@@ -26,10 +26,13 @@
 
   <main>
     <section id="inicio" class="welcome container">
-      <h1>Bienvenido a SNEMAPS</h1>
-      <div class="welcome-actions">
-        <a class="btn btn-primary btn-lg" href="#mapa">Ver vacantes</a>
-        <a class="btn btn-primary btn-lg" href="#empresas">Inicio de sesión empresarial</a>
+      <div class="welcome-panel">
+        <h1>Bienvenido a SNEMAPS</h1>
+        <div class="welcome-actions">
+          <a class="btn btn-primary btn-lg" href="#mapa">Ver vacantes</a>
+          <a class="btn btn-outline-secondary btn-lg" href="#empresas">Inicio de sesión empresarial</a>
+        </div>
+        <p class="demo-note">Demo con vacantes ficticias.</p>
       </div>
     </section>
 
@@ -81,13 +84,5 @@
     <noscript><p class="container">Activa JavaScript para consultar las vacantes de la demo.</p></noscript>
   </main>
 
-  <dialog id="welcome-notice" aria-labelledby="notice-title">
-    <form method="dialog">
-      <button type="submit" class="btn-close notice-close" aria-label="Cerrar aviso"></button>
-      <h2 id="notice-title">Aviso</h2>
-      <p>Esta es una demo del portal de vacantes SNEMAPS. Las empresas y vacantes que aparecen son ficticias.</p>
-      <button type="submit" class="btn btn-primary">Entendido</button>
-    </form>
-  </dialog>
 </body>
 </html>

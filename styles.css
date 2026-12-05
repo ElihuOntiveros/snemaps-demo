@@ -1,5 +1,8 @@
 body {
   margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   color: #212529;
 }
 
@@ -16,6 +19,7 @@ body:not([data-view]) {
 
 .site-header {
   padding: 4px 0;
+  background: #fff;
 }
 
 .site-header.is-vacancies {
@@ -27,31 +31,67 @@ body:not([data-view]) {
   text-underline-offset: .25em;
 }
 
+.navbar-brand {
+  margin-right: .5rem;
+  padding: 0 8px;
+  border-radius: 5px;
+  background: #fff;
+}
+
 .navbar-brand img {
-  object-fit: contain;
+  height: 64px;
+  object-fit: cover;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.welcome {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+
+.welcome-panel {
+  width: min(100%, 440px);
+  padding: clamp(20px, 5vw, 36px);
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 8px 32px #0004;
+}
+
+.welcome-panel h1 {
+  margin: 0 0 24px;
+  color: #28594d;
+  font: 600 clamp(1.5rem, 5vw, 2.25rem) Verdana, sans-serif;
+}
+
+.demo-note {
+  margin: 16px 0 0;
+  color: #495057;
+  font-size: .9rem;
 }
 
 .welcome,
 .company-view {
-  padding-block: 20px 48px;
+  padding-block: 24px;
   text-align: center;
 }
 
-.welcome h1,
 .company-view h1 {
   max-width: 400px;
   margin: 0 auto 20px;
   padding: 20px;
   border-radius: 5px;
-  background: #28594de8;
+  background: #851919e8;
   box-shadow: 0 0 10px #0003;
   color: white;
   font: 600 clamp(1.5rem, 5vw, 2.25rem) Verdana, sans-serif;
 }
 
-.company-view h1 {
-  background: #851919e8;
-}
 
 .welcome-actions {
   display: grid;
@@ -60,16 +100,14 @@ body:not([data-view]) {
   margin: auto;
 }
 
-.welcome-actions .btn,
-.company-card .btn,
-#welcome-notice .btn-primary {
+.welcome-actions .btn-primary,
+.company-card .btn {
   background-color: #337ab7;
   border-color: #2e6da4;
 }
 
-.welcome-actions .btn:hover,
-.company-card .btn:hover,
-#welcome-notice .btn-primary:hover {
+.welcome-actions .btn-primary:hover,
+.company-card .btn:hover {
   background-color: #286090;
 }
 
@@ -94,8 +132,15 @@ body:not([data-view]) {
   margin: 0;
 }
 
+.map-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
 #map {
-  height: max(360px, calc(100dvh - 200px));
+  flex: 1;
+  min-height: 300px;
   background: #ebeee9;
 }
 
@@ -120,6 +165,7 @@ body:not([data-view]) {
 }
 
 .map-message {
+  margin: 0;
   padding: 20px;
   background: #ebeee9;
 }
@@ -155,24 +201,6 @@ body:not([data-view]) {
 .jobs-table thead,
 .jobs-table tbody tr:nth-child(odd) {
   background: #ebf0ad;
-}
-
-#welcome-notice {
-  width: min(400px, calc(100% - 32px));
-  border: 0;
-  border-radius: 5px;
-  padding: 24px;
-  text-align: center;
-}
-
-#welcome-notice::backdrop {
-  background: #000b;
-}
-
-.notice-close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
 }
 
 @media (max-width: 575px) {

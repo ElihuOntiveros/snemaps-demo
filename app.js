@@ -9,7 +9,6 @@ const views = ['inicio', 'mapa', 'lista', 'empresas'];
 const sortField = document.querySelector('#sort-field');
 const sortDirection = document.querySelector('#sort-direction');
 const rows = document.querySelector('#vacancy-rows');
-const notice = document.querySelector('#welcome-notice');
 const collator = new Intl.Collator('es-MX', { numeric: true });
 const dateFormat = new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium', timeZone: 'UTC' });
 let ascending = true;
@@ -110,7 +109,6 @@ function showView() {
   const hash = location.hash.slice(1);
   const view = views.includes(hash) ? hash : 'inicio';
   const vacancyView = view === 'mapa' || view === 'lista';
-  if (notice.open && view !== 'inicio') notice.close();
 
   document.body.dataset.view = view;
   for (const id of views) {
@@ -141,4 +139,3 @@ sortDirection.addEventListener('click', () => {
 window.addEventListener('hashchange', showView);
 renderTable();
 showView();
-if (document.body.dataset.view === 'inicio') notice.showModal();
