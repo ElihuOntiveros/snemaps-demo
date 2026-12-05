@@ -3,70 +3,91 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SNEMAPS - Demo de mapa de oportunidades laborales">
-  <title>SNEMAPS | Oportunidades cerca de ti</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="description" content="Demo estática del portal de vacantes SNEMAPS.">
+  <title>SNEMAPS</title>
+  <link rel="icon" href="./assets/logo.png">
+  <link rel="stylesheet" href="./assets/bootstrap.min.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="./app.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#inicio" aria-label="SNEMAPS inicio">
-      <span class="brand-mark"><span></span><span></span><span></span></span>
-      <span>SNEMAPS</span>
-    </a>
-    <nav class="main-nav" aria-label="Navegación principal">
-      <a class="active" href="#inicio">Inicio</a>
-      <a href="#vacantes">Vacantes</a>
-      <a href="#como-funciona">Cómo funciona</a>
+  <header class="site-header" id="site-header">
+    <nav class="container d-flex flex-wrap align-items-center gap-2" aria-label="Navegación principal">
+      <a class="navbar-brand" href="#inicio"><img src="./assets/logo.png" width="100" height="100" alt="SNEMAPS, inicio"></a>
+      <div id="vacancy-nav" class="d-flex flex-wrap align-items-center gap-2" hidden>
+        <a class="nav-link text-white" href="#mapa" id="map-link">Mapa de vacantes</a>
+        <a class="nav-link text-white" href="#lista" id="list-link">Lista de vacantes</a>
+        <a class="btn btn-warning" href="#inicio">Regresar</a>
+      </div>
     </nav>
-    <button class="outline-button" id="companyButton">Soy empresa <span>↗</span></button>
   </header>
 
-  <main id="inicio">
-    <section class="hero section-shell">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="pulse-dot"></span> Oportunidades en Chihuahua</p>
-        <h1>Encuentra tu próximo <em>gran paso.</em></h1>
-        <p class="hero-text">Explora vacantes, conoce nuevas empresas y descubre oportunidades de crecimiento cerca de ti.</p>
-        <div class="hero-actions">
-          <a class="primary-button" href="#vacantes">Explorar vacantes <span>→</span></a>
-          <a class="text-link" href="#como-funciona">Conoce SNEMAPS <span>↓</span></a>
-        </div>
-        <div class="hero-stats">
-          <div><strong>+120</strong><span>vacantes activas</span></div>
-          <div><strong>48</strong><span>empresas locales</span></div>
-          <div><strong>4.8/5</strong><span>experiencia</span></div>
-        </div>
-      </div>
-      <div class="hero-visual" aria-label="Vista previa del mapa de oportunidades">
-        <div class="visual-glow"></div>
-        <div class="floating-card floating-card-top"><span class="mini-icon blue">⌖</span><span><b>Vacantes cerca de ti</b><small>Actualizadas esta semana</small></span></div>
-        <div class="map-preview">
-          <div class="map-grid"></div>
-          <div class="map-road road-one"></div><div class="map-road road-two"></div><div class="map-road road-three"></div>
-          <span class="map-pin pin-one">✦</span><span class="map-pin pin-two">✦</span><span class="map-pin pin-three">✦</span>
-          <span class="map-label label-one">Tecnología</span><span class="map-label label-two">Servicios</span>
-          <div class="map-compass">N<br><span>↑</span></div>
-        </div>
-        <div class="floating-card floating-card-bottom"><div class="avatar-stack"><span>AG</span><span>LM</span><span>JR</span></div><span><b>Personas ya encontraron</b><small>una oportunidad</small></span><strong>+2k</strong></div>
+  <main>
+    <section id="inicio" class="welcome container">
+      <h1>Bienvenido a SNEMAPS</h1>
+      <div class="welcome-actions">
+        <a class="btn btn-primary btn-lg" href="#mapa">Ver vacantes</a>
+        <a class="btn btn-primary btn-lg" href="#empresas">Inicio de sesión empresarial</a>
       </div>
     </section>
 
-    <section class="search-section section-shell" id="vacantes">
-      <div class="section-heading"><div><p class="eyebrow">MAPA DE OPORTUNIDADES</p><h2>Tu siguiente oportunidad<br><em>está más cerca.</em></h2></div><p class="heading-note">Filtra por categoría o busca una vacante específica.</p></div>
-      <div class="search-bar"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Buscar por puesto, empresa o palabra clave" aria-label="Buscar vacantes"><select id="categoryFilter" aria-label="Filtrar por categoría"><option value="all">Todas las categorías</option><option value="Tecnología">Tecnología</option><option value="Administración">Administración</option><option value="Diseño">Diseño</option><option value="Operaciones">Operaciones</option></select><button id="searchButton" class="primary-button">Buscar <span>→</span></button></div>
-      <div class="results-layout"><div id="vacancyList" class="vacancy-list"></div><div id="map" class="interactive-map" aria-label="Mapa de vacantes"></div></div>
+    <section id="mapa" class="map-view" hidden>
+      <div class="view-heading">
+        <h1>Mapa de vacantes</h1>
+        <p>Vacantes ficticias en Hidalgo del Parral, Chihuahua.</p>
+      </div>
+      <div id="map" aria-label="Mapa de vacantes de ejemplo"></div>
+      <p class="map-message" id="map-message" hidden>El mapa no está disponible. <a href="#lista">Consulta la lista de vacantes</a>.</p>
     </section>
 
-    <section class="how-section section-shell" id="como-funciona"><div class="section-heading"><div><p class="eyebrow">ASÍ DE SIMPLE</p><h2>Muévete hacia lo que <em>quieres.</em></h2></div></div><div class="steps"><article><span>01</span><h3>Explora</h3><p>Encuentra oportunidades que se adapten a tus intereses y experiencia.</p></article><article><span>02</span><h3>Conecta</h3><p>Conoce empresas locales y descubre qué hace especial a cada equipo.</p></article><article><span>03</span><h3>Crece</h3><p>Da el siguiente paso en tu carrera con una oportunidad pensada para ti.</p></article></div></section>
+    <section id="lista" class="container-fluid list-view" hidden>
+      <h1>Lista de Trabajos</h1>
+      <p>Vacantes ficticias en Hidalgo del Parral, Chihuahua.</p>
+      <div class="list-controls">
+        <label for="sort-field">Ordenar por</label>
+        <select id="sort-field" class="form-select">
+          <option value="company">Empresa</option>
+          <option value="title">Puesto</option>
+          <option value="experience">Experiencia</option>
+          <option value="date">Fecha</option>
+        </select>
+        <button type="button" id="sort-direction" class="btn btn-warning">Cambiar a orden descendente</button>
+      </div>
+      <div class="table-responsive" tabindex="0" role="region" aria-label="Tabla de vacantes">
+        <table class="jobs-table">
+          <thead><tr>
+            <th scope="col" data-field="company">Empresa</th>
+            <th scope="col" data-field="title">Puesto</th>
+            <th scope="col">Descripción</th>
+            <th scope="col" data-field="experience">Experiencia</th>
+            <th scope="col">Grado de estudio</th>
+            <th scope="col">Dirección</th>
+            <th scope="col" data-field="date">Fecha</th>
+          </tr></thead>
+          <tbody id="vacancy-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="empresas" class="company-view container" hidden>
+      <h1>Sesión Empresarial</h1>
+      <div class="company-card">
+        <p>El acceso y el registro empresarial requieren el servidor de SNEMAPS. Esta demo permite consultar el mapa y la lista de vacantes de ejemplo.</p>
+        <a href="#inicio" class="btn btn-primary">Regresar</a>
+      </div>
+    </section>
+    <noscript><p class="container">Activa JavaScript para consultar las vacantes de la demo.</p></noscript>
   </main>
 
-  <footer><div class="section-shell footer-inner"><a class="brand" href="#inicio"><span class="brand-mark"><span></span><span></span><span></span></span><span>SNEMAPS</span></a><p>Demo visual · Proyecto de estadías 2023</p><span>Hecho para conectar talento local.</span></div></footer>
-  <div class="toast" id="toast" role="status">Esta función es parte de la demo visual.</div>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="app.js"></script>
+  <dialog id="welcome-notice" aria-labelledby="notice-title">
+    <form method="dialog">
+      <button type="submit" class="btn-close notice-close" aria-label="Cerrar aviso"></button>
+      <h2 id="notice-title">Aviso</h2>
+      <p>Esta es una demo del portal de vacantes SNEMAPS. Las empresas y vacantes que aparecen son ficticias.</p>
+      <button type="submit" class="btn btn-primary">Entendido</button>
+    </form>
+  </dialog>
 </body>
 </html>
