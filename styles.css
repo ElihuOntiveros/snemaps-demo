@@ -96,18 +96,18 @@ main {
 }
 
 .welcome-actions .btn-primary,
-.company-card .btn {
+.company-card .btn-primary {
   background-color: #337ab7;
   border-color: #2e6da4;
 }
 
 .welcome-actions .btn-primary:hover,
-.company-card .btn:hover {
+.company-card .btn-primary:hover {
   background-color: #286090;
 }
 
 .company-card {
-  max-width: 400px;
+  max-width: 640px;
   margin: auto;
   padding: 20px;
   background: #f1f1f1;
@@ -206,4 +206,35 @@ main {
   .site-header.is-vacancies nav {
     padding-bottom: 10px;
   }
+}
+
+.vacancy-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  padding: 12px 20px;
+  background: #f1f1f1;
+}
+
+.vacancy-filters > div {
+  flex: 0 1 270px;
+}
+
+.vacancy-filters p {
+  margin: 0 0 .4rem;
+}
+
+.jobs-table td {
+  overflow-wrap: anywhere;
+}
+
+
+#vacancy-form {
+  text-align: left;
+}
+
+#location-map {
+  height: 240px;
+  background: #ebeee9;
 }
